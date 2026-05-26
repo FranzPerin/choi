@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Step 3 - Do You Love Her?</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+    background: linear-gradient(to bottom right, rgba(255,230,240,0.6), rgba(255,182,193,0.6)),
+                url('bg3.jpg') no-repeat center center fixed;
+    background-size: cover;
+
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #d63384;
+    margin: 0;
+    padding: 20px;
+  }
+
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2em;
+      color: #ff69b4;
+      margin: 20px 0;
+    }
+
+    .entry-screen {
+      margin-top: 20px;
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid #ff85a2;
+      font-size: 16px;
+      background-color: #fff0f6;
+      color: #d63384;
+      cursor: pointer;
+      transition: box-shadow 0.2s;
+    }
+
+    select:hover {
+      box-shadow: 0 0 8px rgba(255, 105, 180, 0.5);
+    }
+
+    button {
+      background-color: #ff85a2;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      padding: 12px 30px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 15px;
+      box-shadow: 0 4px 8px rgba(255, 182, 193, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(255, 105, 180, 0.5);
+      background-color: #ff6fa1;
+    }
+
+    img {
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin: 15px;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    #errorMsg {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 24px;
+      animation: floatUp 4s ease-in infinite;
+      color: #ff69b4;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <img src="banner.jpg" alt="Heart Banner" style="width: 100%; max-height: 200px; object-fit: cover; border-radius: 10px;">
+
+  <div class="entry-screen">
+    <h2>💌 Do you love your girlfriend?</h2>
+    <select id="loveAnswer">
+      <option value="">-- Choose --</option>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+    <br><br>
+    <button onclick="submitAnswer()">Continue</button>
+    <p id="errorMsg"></p>
+    <img src="k.jpg" alt="Love Image" style="width: 250px;">
+    <img src="i.jpg" alt="Cute Heart" style="width: 250px;">
+  </div>
+
+  <script>
+    function submitAnswer() {
+      const answer = document.getElementById("loveAnswer").value;
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (answer === "yes") {
+        createHeart();
+        window.location.href = "index.html";
+      } else if (answer === "no") {
+        errorMsg.textContent = "💔 Sorry! You can’t enter unless you love me!";
+      } else {
+        errorMsg.textContent = "Please choose an answer.";
+      }
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  </script>
+</body>
+</html>
+
+
+
+
+ 

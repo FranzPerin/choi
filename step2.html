@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Step 2 - Your Partner</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+    background: linear-gradient(to bottom right, rgba(255,230,240,0.6), rgba(255,182,193,0.6)),
+                url('bg2.jpg') no-repeat center center fixed;
+    background-size: cover;
+
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #d63384;
+    margin: 0;
+    padding: 20px;
+  }
+
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2em;
+      color: #ff69b4;
+      margin-bottom: 20px;
+    }
+
+    .button-group {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .button-group button {
+      background-color: #ff85a2;
+      border: none;
+      border-radius: 12px;
+      color: white;
+      padding: 12px 30px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(255, 182, 193, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .button-group button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(255, 105, 180, 0.5);
+      background-color: #ff6fa1;
+    }
+
+    img {
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      margin: 15px;
+      width: 200px;
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 24px;
+      animation: floatUp 4s ease-in infinite;
+      color: #ff69b4;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h2>💖 Who are you in a relationship with?</h2>
+  <div class="button-group">
+    <button onclick="selectPartner('Franzen')">Franzen</button>
+    <button onclick="selectPartner('Kristel')">Kristel</button>
+    <button onclick="selectPartner('Patel')">Patel</button>
+  </div>
+
+  <img src="g.jpg" alt="Couple Love">
+  <img src="h.jpg" alt="Cute Heart">
+
+  <script>
+    function selectPartner(partner) {
+      localStorage.setItem("partnerName", partner);
+      createHeart();
+      window.location.href = "step3.html";
+    }
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  </script>
+</body>
+</html>

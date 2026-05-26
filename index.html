@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Surprise</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+    background: linear-gradient(to bottom right, rgba(255,230,240,0.6), rgba(255,182,193,0.6)),
+                url('main.jpg') no-repeat center center fixed;
+    background-size: cover;
+
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #d63384;
+    margin: 0;
+    padding: 20px;
+  }
+
+
+    h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5em;
+      color: #ff69b4;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.8em;
+      color: #ff69b4;
+      margin-top: 30px;
+    }
+
+    p {
+      max-width: 700px;
+      margin: 0 auto;
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    section {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff0f6;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(255, 182, 193, 0.4);
+    }
+
+    img {
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    .gallery {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    details {
+      margin-top: 40px;
+      text-align: center;
+      background: #fff0f6;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 4px 8px rgba(255, 182, 193, 0.4);
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 18px;
+      font-weight: bold;
+      color: #e91e63;
+      list-style: none;
+    }
+
+    #errorMsg {
+      color: red;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* Floating hearts animation */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 24px;
+      animation: floatUp 4s ease-in infinite;
+      color: #ff69b4;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-200px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background music -->
+  <audio id="bgm" autoplay loop muted>
+    <source src="bgm.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <script>
+    // Auto-reset when browser closes
+    window.addEventListener('beforeunload', () => {
+      localStorage.clear();
+    });
+
+    // Unmute after first click
+    document.addEventListener("click", () => {
+      const bgm = document.getElementById("bgm");
+      bgm.muted = false;
+      bgm.play();
+    }, { once: true });
+
+    // Floating hearts when clicking anywhere
+    document.addEventListener("click", () => {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "💖 ";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    });
+  </script>
+
+  <div class="main-content" id="mainContent">
+    <button onclick="startOver()" style="position: absolute; top: 20px; right: 20px; background-color: #ff85a2; border: none; border-radius: 8px; color: white; padding: 10px 15px; font-size: 14px; cursor: pointer; box-shadow: 0 4px 8px rgba(255, 182, 193, 0.4); transition: transform 0.2s;">💖  Start Over</button>
+    <h1>💗  Welcome to the Land of Love 💗 </h1>
+    <p class="greeting" id="greeting"></p>
+
+    <section class="poem">
+      <h2>💌 A Poem for You</h2>
+      <p>
+        Its pages once silent now softly unfold,<br>
+        Telling a story both broken and bold.<br>
+        What once was forgotten now lives in the air,<br>
+        A love rewritten with tender repair.
+      </p>
+    </section>
+
+    <section class="story">
+      <h2>💌 A Short Message for My Love</h2>
+      <p>
+        We've had our bad days, but every moment with you is a blessing. You make me want to  be a better person and you inspire me more than you know.
+        I hope you know how much I love you. We may not have a perfect love story, but we have one thats ours, flawed, beautiful and real. 
+        I am grateful of every moment we share. I love you adi!
+      </p>
+    </section>
+
+    <div class="gallery">
+      <img src="b.jpg" alt="Couple Moment" width="200">
+      <img src="tog.jpg" alt="Holding Hands" width="200">
+      <img src="d.jpg" alt="Heart Sky" width="200">
+    </div>
+
+    
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 First Date
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          Hi love, dili man jud kani ang first date na first jud, but it was the first time we dated na kita rajod duha.
+          I could still remember how nervous I was, but seeing you made everything right.
+          You were my first kiss, my first date, my first everything, and I can't wait to create more firsts with you. 
+        </p>
+        <img src="firstdate.jpg" alt="First Date" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+      </div>
+    </details>
+
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 Birthday
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          First birthday nako ni Love na naa koy nadawat from someone na wala nako gipangayo.
+          Amboot if nakapansin ba ka pero wala ko kabalo jud unsay buhaton nako kay dili ko sanay.
+          Thank you love for making my birthday special, eversince then, my birthday have never been lonely.
+          You made my birthday worth celebrating. I love you!??
+        </p>
+        <img src="bdaynako.jpg" alt="Birthday" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+      </div>
+    </details>
+
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 The Question
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          Mao ni tung day na nag ask ka if pwede ba manligaw. Sa tinuod lang adi nakulbaan jud ko ato.
+          I didn't know what to do nor what to say, but I was sure that I wanted to be with you. 
+          I didn't say right away, not because I wanted to play hard to get, but because I wanted to make sure
+          that I was ready to give you myself completely.
+        </p>
+        <img src="q.jpg" alt="The Question" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+      </div>
+    </details>
+
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 Yes
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          This was the day I said yes. All throughout the day adi I was nervous, but I was also excited.
+          I was nervous because I everything felt new to me and I didn't know how you would react.
+          Dili nako malimtan na that day I was boasting pa sa mga friends nako na naa koy surprise for you,
+          some nag ingon na you wouldn't like it, but I knew you well enough to know what you would love.
+          I was so happy when you opened the gift I prepared and saw the painting, I may be at times pushy and bossy
+          but love, I try my best to make everything perfect because to me you deserve the best things in life.
+        </p>
+        <img src="oo.jpg" alt="Yes" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+      </div>
+    </details>
+
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 First Monthsary
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          Kani love first monthsary nato. Kabalo ka excited kaayo ko ani kay first month nato as mag uyab.
+          It was easy to fall in love with you, you knew me well than my own. You know how to make me laugh when I'm sad,
+          you know how to calm me down when I'm anxious, and you know how to made me see the beauty when all I could see was gray.
+          You became my safe haven, my home and everything thats good in this life. 
+        </p>
+        <img src="firstmot.jpg" alt="First Monthsary" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+      </div>
+    </details>
+
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 First Flowers
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          Kabalo ka love dili man jud ko hilig ug flowers, but when you gave me those flowers, I felt so special.
+          I felt so seen, so appreciated and loved. I may not tell you often but I am grateful for the effort you gave
+          to make me feel so loved. Even if you give me wild flowers that you hand picked on your way to see me, I would still 
+          love them as much as the ones you bought for me. I don't love the things you give me because of its value, 
+          they are valuable because it came from you.
+        </p>
+        <img src="flowers.jpg" alt="First Flowers" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+      </div>
+    </details>
+
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 Cry
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          There were a lot of times you've seen me cry, but this was the time where I cried and waited for you for hours to finish class.
+          You knew I didn't want to go home because it would remind me how sad and confused I was.
+          So instead of going home, you stayed with me and accompanied me on my way home. Naglakaw rata ato maski pag layo kaayo saamo
+          because you knew I needed you. Nisugot ka maglakaw ta bisan magabiihan ta because you knew I needed a breath of fresh air.
+        </p>
+        <img src="cry.jpg" alt="Cry" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+        
+      </div>
+    </details>
+
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 Faith
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          You were the one who taught me to have faith. You were there when I almost lost hope, when I cried, begged and prayed.
+          You were there when I was at my lowest. I have never imagined that I would find someone who I can be vulnerable with.
+          I'm gland I have you, adi. I could remember how you listened to me crying and how you comforted me. You showed me the way to God in dark times.
+          To me that is the most intimate we have ever been. I am grateful to God for giving me a man like you.
+        </p>
+        <img src="pra.jpg" alt="Faith" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+        <img src="y.jpg" alt="Faith" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+        <img src="tog.jpg" alt="Faith" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+
+      </div>
+    </details>
+
+    <details style="margin-top: 40px; text-align: center;">
+      <summary style="cursor: pointer; font-size: 18px; font-weight: bold; color: #e91e63;">
+        💗 Anniversary
+      </summary>
+      <div style="margin-top: 20px;">
+        <p>
+          First Anniversary. Sa tinuod lang adi mao jud dapat ni akong surprise inig anniv nato. I just thought I wouldn't be able to finish it 
+          kay nawadan najod kog gana related sa IT. But by the time na makita ni nimo, I have already finished and published it. Not because I want to 
+          go back as an IT student, but because I want this to be a reminder of our love.
+        </p>
+        <img src="anni.jpg" alt="Anniversary" style="width: 250px; border-radius: 12px; margin-top: 15px;">
+        
+      </div>
+    </details>
+
+  </div>
+
+  <script>
+    const name = localStorage.getItem("loverName");
+    const partner = localStorage.getItem("partnerName");
+
+    if (!name || !partner) {
+      window.location.href = "entry.html";
+    } else {
+      document.getElementById("greeting").textContent = `Hi ${name}, love looks beautiful on you and ${partner}!💖`;
+    }
+
+    function startOver() {
+      localStorage.clear();
+      window.location.href = "entry.html";
+    }
+  </script>
+</body>
+</html>
